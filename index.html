@@ -73,4 +73,26 @@ const SUPABASE_PUBLISHABLE_KEY = sb_publishable_CQTKWCzG9p062Y9daBijRQ_Ui6mYnhE
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
+ );
+ async function login(){
+  const email = $('email').value.trim();
+  const password = $('password').value;
+
+  $('status').textContent = 'Verificando acesso...';
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if(error){
+    $('status').textContent = 'E-mail ou senha incorretos.';
+    return;
+  }
+
+  $('login').style.display = 'none';
+  $('panel').style.display = 'block';
+  $('status').textContent = '';
+  loadSettings();
+}
  
