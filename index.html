@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -9,86 +10,310 @@
 <meta name="apple-mobile-web-app-title" content="BMW XITER">
 <link rel="manifest" href="manifest.webmanifest">
 <title>BMW XITER</title>
+
 <style>
-:root{color-scheme:dark;--red:#ff2929;--bg:#080808;--panel:#171717;--muted:#aaa}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#260909 0,#080808 48%);font-family:system-ui,-apple-system,sans-serif;color:#fff;min-height:100vh;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
-main{max-width:520px;margin:0 auto;padding:22px 0 34px}.brand{text-align:center;padding:12px 10px 20px}.brand small{color:#bbb;letter-spacing:3px;font-weight:700}.brand h1{margin:3px 0;color:var(--red);font-size:34px;letter-spacing:1px}.brand p{margin:0;color:#aaa;font-size:11px;letter-spacing:2px}
-.card{background:linear-gradient(145deg,#171717,#0d0d0d);border:1px solid #482020;border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 10px 28px #0008}
-.top{display:flex;justify-content:space-between;align-items:center}.pill{font-size:10px;color:#ff7777;border:1px solid #7c2525;border-radius:30px;padding:5px 9px;letter-spacing:1px}
-h2{font-size:14px;margin:0 0 12px;letter-spacing:.6px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}.muted{color:var(--muted);font-size:12px}.value{color:var(--red);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:var(--red);margin:12px 0 5px}select,input[type=password],input[type=text]{width:100%;background:#090909;color:#fff;border:1px solid #5b2424;border-radius:10px;padding:13px;font-size:15px}
-.toggle{accent-color:var(--red);width:22px;height:22px}.preview{height:120px;background:#090909;border:1px solid #333;border-radius:13px;display:grid;place-items:center;margin-top:10px;color:var(--red);font-size:32px}
-button{width:100%;border:0;border-radius:12px;background:linear-gradient(90deg,#a90e0e,#ff3030);color:white;font-weight:900;letter-spacing:1px;padding:15px;font-size:14px;margin-top:12px}
-.notice{color:#999;font-size:10px;line-height:1.5;text-align:center;margin:16px 10px}
-#panel{display:none}#login{max-width:440px;margin:10vh auto 0}#status{color:#ff7777;font-size:12px;text-align:center;min-height:18px}
+:root {
+  color-scheme: dark;
+  --red: #ff2929;
+  --muted: #aaa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top,#260909 0,#080808 48%);
+  font-family: system-ui,-apple-system,sans-serif;
+  color: white;
+  min-height: 100vh;
+  padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom);
+}
+
+main {
+  max-width: 520px;
+  margin: auto;
+  padding: 22px 0 34px;
+}
+
+.brand { text-align: center; padding: 12px 10px 20px; }
+.brand small { color: #bbb; letter-spacing: 3px; font-weight: 700; }
+.brand h1 { margin: 3px 0; color: var(--red); font-size: 34px; }
+.brand p { margin: 0; color: #aaa; font-size: 11px; letter-spacing: 2px; }
+
+.card {
+  background: linear-gradient(145deg,#171717,#0d0d0d);
+  border: 1px solid #482020;
+  border-radius: 18px;
+  padding: 17px;
+  margin: 12px 0;
+  box-shadow: 0 10px 28px #0008;
+}
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pill { font-size: 10px; color: #ff7777; border: 1px solid #7c2525; border-radius: 30px; padding: 5px 9px; }
+
+h2 { font-size: 14px; margin: 0 0 12px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; }
+.muted { color: var(--muted); font-size: 12px; }
+.value { color: var(--red); font-size: 22px; font-weight: 800; }
+
+input[type=email],
+input[type=password],
+select {
+  width: 100%;
+  background: #090909;
+  color: white;
+  border: 1px solid #5b2424;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 15px;
+}
+
+input[type=range] { width: 100%; accent-color: var(--red); }
+.toggle { accent-color: var(--red); width: 22px; height: 22px; }
+
+.preview {
+  height: 120px;
+  background: #090909;
+  border: 1px solid #333;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  margin-top: 10px;
+  color: var(--red);
+  font-size: 32px;
+}
+
+button {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(90deg,#a90e0e,#ff3030);
+  color: white;
+  font-weight: 900;
+  padding: 15px;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.notice {
+  color: #999;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+  margin: 16px 10px;
+}
+
+#panel { display: none; }
+#login { max-width: 440px; margin: 10vh auto 0; }
+#status { color: #ff7777; font-size: 12px; text-align: center; min-height: 18px; }
 </style>
 </head>
+
 <body>
 <main>
+
 <section id="login" class="card">
- <div class="brand"><small>PAINEL EXCLUSIVO</small><h1>BMW XITER</h1><p>IPHONE EDITION</p></div>
- <h2>ENTRAR NO PAINEL</h2>
- <label class="muted">E-mail</label><input id="email" type="email" placeholder="Digite seu e-mail" autocomplete="username">
- <label class="muted" style="display:block;margin-top:12px">Senha</label>
- <label class="muted" style="display:block;margin-top:12px">Senha</label>
-<input id="password" type="password" placeholder="Digite sua senha" autocomplete="current-password">
- 
- <button onclick="login()">ENTRAR</button><div id="status"></div>
- <p class="notice">Acesso demonstrativo local. Não use uma senha pessoal ou reutilizada.</p>
+  <div class="brand">
+    <small>PAINEL EXCLUSIVO</small>
+    <h1>BMW XITER</h1>
+    <p>IPHONE EDITION</p>
+  </div>
+
+  <h2>ENTRAR NO PAINEL</h2>
+
+  <label class="muted">E-mail</label>
+  <input id="email" type="email" placeholder="Digite seu e-mail" autocomplete="username">
+
+  <label class="muted" style="display:block;margin-top:12px">Senha</label>
+  <input id="password" type="password" placeholder="Digite sua senha" autocomplete="current-password">
+
+  <button onclick="login()">ENTRAR</button>
+  <div id="status"></div>
+
+  <p class="notice">Acesso pelo sistema de autenticação.</p>
 </section>
+
 <section id="panel">
- <header class="brand"><div class="top"><span class="pill">V1.0 • DEMO</span><span class="pill">CONFIGURAÇÕES LOCAIS</span></div><h1>BMW XITER</h1><p>BLACK • RED • GAMING</p></header>
- <section class="card">
-  <div class="row"><h2>EXIBIR FOV VISUAL</h2><input class="toggle" id="fovOn" type="checkbox" checked></div>
-  <div class="row"><h2>EXIBIR MIRA VISUAL</h2><input class="toggle" id="aimOn" type="checkbox" checked></div>
- </section>
- <section class="card">
-  <div class="row"><h2>AI FOV — VISUAL</h2><span class="value" id="fovVal">160°</span></div>
-  <input id="fov" type="range" min="30" max="360" value="160">
-  <div class="row"><h2>MIRA CALIBRADA — VISUAL</h2></div>
-  <select id="reticle"><option>Ponto vermelho</option><option>Cruz fina</option><option>Círculo</option></select>
-  <div class="preview" id="preview">⊙</div>
- </section>
- <section class="card">
-  <div class="row"><h2>SENSIBILIDADE</h2><span class="value" id="sensVal">160</span></div>
-  <input id="sens" type="range" min="100" max="200" value="160">
-  <button onclick="saveSettings()">SALVAR CONFIGURAÇÕES</button>
-<div id="saved" class="muted" style="text-align:center;margin-top:10px"></div>
- </section>
- <p class="notice">Painel demonstrativo: os controles alteram apenas esta interface. Não modifica o Free Fire, não injeta funções, não automatiza mira e não contorna anti-cheat.</p>
+
+  <header class="brand">
+    <div class="top">
+      <span class="pill">V1.1 • DEMO</span>
+      <span class="pill">CONFIGURAÇÕES LOCAIS</span>
+    </div>
+    <h1>BMW XITER</h1>
+    <p>BLACK • RED • GAMING</p>
+  </header>
+
+  <section class="card">
+    <div class="row">
+      <h2>EXIBIR FOV VISUAL</h2>
+      <input class="toggle" id="fovOn" type="checkbox" checked>
+    </div>
+
+    <div class="row">
+      <h2>EXIBIR MIRA VISUAL</h2>
+      <input class="toggle" id="aimOn" type="checkbox" checked>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <h2>AI FOV — VISUAL</h2>
+      <span class="value" id="fovVal">160°</span>
+    </div>
+
+    <input id="fov" type="range" min="30" max="360" value="160">
+
+    <div class="row">
+      <h2>MIRA CALIBRADA — VISUAL</h2>
+    </div>
+
+    <select id="reticle">
+      <option>Ponto vermelho</option>
+      <option>Cruz fina</option>
+      <option>Círculo</option>
+    </select>
+
+    <div class="preview" id="preview">⊙</div>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <h2>SENSIBILIDADE</h2>
+      <span class="value" id="sensVal">160</span>
+    </div>
+
+    <input id="sens" type="range" min="100" max="200" value="160">
+
+    <button onclick="saveSettings()">SALVAR CONFIGURAÇÕES</button>
+    <div id="saved" class="muted" style="text-align:center;margin-top:10px"></div>
+  </section>
+
+  <button onclick="logout()">SAIR DA CONTA</button>
+
+  <p class="notice">
+    Painel demonstrativo. Os controles alteram somente esta interface.
+    Não modifica o Free Fire, não injeta funções, não automatiza mira
+    e não contorna anti-cheat.
+  </p>
 </section>
+
 </main>
-</skipt>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const $=id=>document.getElementById(id);
 
-const SUPABASE_URL = https://xsdtrgcwagxnkuxuxazf.supabase.co/rest/v1/
-const SUPABASE_PUBLISHABLE_KEY = sb_publishable_CQTKWCzG9p062Y9daBijRQ_Ui6mYnhE
+const $ = id => document.getElementById(id);
+
+// CONFIGURAÇÃO DO SUPABASE
+const SUPABASE_URL = 'COLOQUE_SEU_PROJECT_URL';
+const SUPABASE_PUBLISHABLE_KEY = 'COLOQUE_SUA_PUBLISHABLE_KEY';
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
- );
- async function login(){
+);
+
+// LOGIN
+async function login() {
   const email = $('email').value.trim();
   const password = $('password').value;
 
-  $('status').textContent = 'Verificando acesso...';
-
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if(error){
-    $('status').textContent = 'E-mail ou senha incorretos.';
+  if (!email || !password) {
+    $('status').textContent = 'Preencha e-mail e senha.';
     return;
   }
 
-  $('login').style.display = 'none';
-  $('panel').style.display = 'block';
-  $('status').textContent = '';
-  loadSettings();
+  $('status').textContent = 'Verificando acesso...';
+
+  try {
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      $('status').textContent = 'E-mail ou senha incorretos.';
+      return;
+    }
+
+    $('login').style.display = 'none';
+    $('panel').style.display = 'block';
+    $('status').textContent = '';
+
+    loadSettings();
+
+  } catch (error) {
+    $('status').textContent = 'Erro de conexão. Tente novamente.';
+  }
 }
+
+// CARREGAR CONFIGURAÇÕES
+function loadSettings() {
+  const saved = localStorage.getItem('bmwSettings');
+
+  if (saved) {
+    const settings = JSON.parse(saved);
+
+    $('fov').value = settings.fov ?? 160;
+    $('sens').value = settings.sens ?? 160;
+    $('reticle').value = settings.reticle ?? 'Ponto vermelho';
+    $('fovOn').checked = settings.fovOn ?? true;
+    $('aimOn').checked = settings.aimOn ?? true;
+  }
+
+  update();
+}
+
+// ATUALIZAR VISUAL
+function update() {
+  $('fovVal').textContent = $('fov').value + '°';
+  $('sensVal').textContent = $('sens').value;
+
+  const selected = $('reticle').value;
+
+  $('preview').textContent =
+    selected === 'Cruz fina' ? '＋' :
+    selected === 'Círculo' ? '◯' : '⊙';
+
+  $('preview').style.opacity = $('aimOn').checked ? '1' : '.18';
+  $('preview').style.visibility = $('fovOn').checked ? 'visible' : 'hidden';
+}
+
+// SALVAR
+function saveSettings() {
+  const settings = {
+    fov: $('fov').value,
+    sens: $('sens').value,
+    reticle: $('reticle').value,
+    fovOn: $('fovOn').checked,
+    aimOn: $('aimOn').checked
+  };
+
+  localStorage.setItem('bmwSettings', JSON.stringify(settings));
+
+  $('saved').textContent = 'Configurações salvas!';
+}
+
+// SAIR
+async function logout() {
+  await supabaseClient.auth.signOut();
+
+  $('panel').style.display = 'none';
+  $('login').style.display = 'block';
+  $('password').value = '';
+  $('status').textContent = '';
+}
+
+// EVENTOS DOS CONTROLES
+['fov','sens','reticle','fovOn','aimOn'].forEach(id => {
+  $(id).addEventListener('input', update);
+  $(id).addEventListener('change', update);
+});
+
+</script>
+</body>
+</html>
+
  
