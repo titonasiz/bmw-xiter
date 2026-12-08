@@ -28,8 +28,9 @@ button{width:100%;border:0;border-radius:12px;background:linear-gradient(90deg,#
 <section id="login" class="card">
  <div class="brand"><small>PAINEL EXCLUSIVO</small><h1>BMW XITER</h1><p>IPHONE EDITION</p></div>
  <h2>ENTRAR NO PAINEL</h2>
- <label class="muted">Usuário</label><input id="username" type="text" value="BMW" autocomplete="username">
- <label class="muted" style="display:block;margin-top:12px">Senha de demonstração</label><input id="password" type="password" placeholder="Digite a senha" autocomplete="current-password">
+ <label class="muted">E-mail</label><input id="email" type="email" placeholder="Digite seu e-mail" autocomplete="username">
+ <label class="muted" style="display:block;margin-top:12px">Senha</label>
+ 
  <button onclick="login()">ENTRAR</button><div id="status"></div>
  <p class="notice">Acesso demonstrativo local. Não use uma senha pessoal ou reutilizada.</p>
 </section>
@@ -58,7 +59,37 @@ button{width:100%;border:0;border-radius:12px;background:linear-gradient(90deg,#
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id);
-function login(){if($('username').value.trim()==='BMW' && $('password').value==='titona7x'){$('login').style.display='none';$('panel').style.display='block';$('status').textContent='';loadSettings()}else{$('status').textContent='Usuário ou senha de demonstração incorretos.'}}
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+ const SUPABASE_URL = 'COLE_AQUI_SUA_PROJECT_URL';
+const SUPABASE_PUBLISHABLE_KEY = 'COLE_AQUI_SUA_PUBLISHABLE_KEY';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+async function login(){
+  const email = $('email').value.trim();
+  const password = $('password').value;
+
+  $('status').textContent = 'Verificando acesso...';
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if(error){
+    $('status').textContent = 'E-mail ou senha incorretos.';
+    return;
+  }
+
+  $('login').style.display='none';
+  $('panel').style.display='block';
+  $('status').textContent='';
+  loadSettings();
+}
+
 function update(){ $('fovVal').textContent=$('fov').value+'°';$('sensVal').textContent=$('sens').value;let s=$('reticle').value;$('preview').textContent=s==='Cruz fina'?'＋':s==='Círculo'?'◯':'⊙';$('preview').style.opacity=$('aimOn').checked?'1':'.18';$('preview').style.visibility=$('fovOn').checked?'visible':'hidden'}
 ['fov','sens','reticle','aimOn','fovOn'].forEach(id=>$(id).addEventListener('input',update));
 function saveSettings(){let data={fov:$('fov').value,sens:$('sens').value,reticle:$('reticle').value,fovOn:$('fovOn').checked,aimOn:$('aimOn').checked};try{localStorage.setItem('bmw-xiter-settings',JSON.stringify(data));$('saved').textContent='Configurações salvas neste navegador.'}catch(e){$('saved').textContent='Não foi possível salvar neste navegador.'}}
