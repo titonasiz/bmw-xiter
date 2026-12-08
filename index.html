@@ -72,9 +72,13 @@ const supabaseClient = window.supabase.createClient(
 );
 async function login(){
   const email = $('email').value.trim();
-<section id="login" class="card">
-<label class="muted" style="display:block;margin-top:12px">Senha</label>
-<input id="password" type="password" placeholder="Digite sua senha" autocomplete="current-password">
+  const password = $('password').value;
+
+  $('status').textContent = 'Verificando acesso...';
+   loadSettings();
+}
+
+ 
   const { data, error } = await supabaseClient.auth.signInWithPassword({
     email,
     password
