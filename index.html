@@ -50,11 +50,12 @@ button{width:100%;border:0;border-radius:12px;background:linear-gradient(90deg,#
   <div class="row"><h2>SENSIBILIDADE</h2><span class="value" id="sensVal">160</span></div>
   <input id="sens" type="range" min="100" max="200" value="160">
   <button onclick="saveSettings()">SALVAR CONFIGURAÇÕES</button>
-  <div id="saved" class="muted" style="text-align:center;margin-top:10px"></div>
+<div id="saved" class="muted" style="text-align:center;margin-top:10px"></div>
  </section>
  <p class="notice">Painel demonstrativo: os controles alteram apenas esta interface. Não modifica o Free Fire, não injeta funções, não automatiza mira e não contorna anti-cheat.</p>
 </section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id);
 function login(){if($('username').value.trim()==='BMW' && $('password').value==='titona7x'){$('login').style.display='none';$('panel').style.display='block';$('status').textContent='';loadSettings()}else{$('status').textContent='Usuário ou senha de demonstração incorretos.'}}
