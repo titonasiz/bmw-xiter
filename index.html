@@ -70,13 +70,30 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
+
 async function login(){
   const email = $('email').value.trim();
   const password = $('password').value;
 
   $('status').textContent = 'Verificando acesso...';
-   loadSettings();
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if(error){
+    $('status').textContent = 'E-mail ou senha incorretos.';
+    return;
+  }
+
+  $('login').style.display = 'none';
+  $('panel').style.display = 'block';
+  $('status').textContent = '';
+
+  loadSettings();
 }
+ 
 
  
   const { data, error } = await supabaseClient.auth.signInWithPassword({
